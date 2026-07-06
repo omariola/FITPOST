@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Novo post - FitPost{% endblock %}
+
+{% block conteudo %}
+<div class="card-form">
+    <h1>Criar novo post</h1>
+    <p class="subtitulo">Envie a foto do aluno treinando. Nossa IA identifica a atividade e gera a legenda automaticamente.</p>
+
+    <form method="POST" enctype="multipart/form-data" id="form-upload">
+        <label>Foto do aluno</label>
+        <input type="file" name="foto" accept="image/*" required>
+
+        <button type="submit" class="btn-primario" id="botao-gerar">Gerar post com IA</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('form-upload').addEventListener('submit', function () {
+        const botao = document.getElementById('botao-gerar');
+        botao.disabled = true;
+        botao.textContent = 'Gerando legenda... aguarde';
+    });
+</script>
+{% endblock %}

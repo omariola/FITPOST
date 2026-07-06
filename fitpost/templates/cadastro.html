@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Criar conta - FitPost{% endblock %}
+
+{% block conteudo %}
+<div class="card-form">
+    <h1>Criar conta</h1>
+    <form method="POST">
+        <label>Seu nome</label>
+        <input type="text" name="nome" required>
+
+        <label>Nome da academia (opcional)</label>
+        <input type="text" name="nome_academia">
+
+        <label>E-mail</label>
+        <input type="email" name="email" required>
+
+        <label>Senha</label>
+        <input type="password" name="senha" required>
+
+        <button type="submit" class="btn-primario">Criar conta</button>
+    </form>
+    <p class="link-secundario">Já tem conta? <a href="{{ url_for('login') }}">Entrar</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titulo %}Meus posts - FitPost{% endblock %}
+
+{% block conteudo %}
+<div class="topo-dashboard">
+    <h1>Meus posts</h1>
+    <a href="{{ url_for('novo_post') }}" class="btn-primario">+ Novo post</a>
+</div>
+
+{% if posts %}
+<div class="grid-posts">
+    {% for post in posts %}
+    <a href="{{ url_for('ver_post', post_id=post.id) }}" class="card-post">
+        <img src="{{ url_for('static', filename=post.imagem_path) }}" alt="Foto do treino">
+        <div class="card-post-info">
+            <strong>{{ post.atividade_detectada }}</strong>
+            <p>{{ post.legenda[:80] }}{% if post.legenda|length > 80 %}...{% endif %}</p>
+            <span class="data-post">{{ post.criado_em.strftime('%d/%m/%Y %H:%M') }}</span>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="vazio">
+    <p>Você ainda não criou nenhum post.</p>
+    <a href="{{ url_for('novo_post') }}" class="btn-primario">Criar meu primeiro post</a>
+</div>
+{% endif %}
+{% endblock %}

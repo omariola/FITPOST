@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block titulo %}Post gerado - FitPost{% endblock %}
+
+{% block conteudo %}
+<div class="card-post-detalhe">
+    <img src="{{ url_for('static', filename=post.imagem_path) }}" alt="Foto do treino">
+
+    <div class="post-detalhe-info">
+        <span class="tag-atividade">{{ post.atividade_detectada }}</span>
+
+        <h2>Legenda sugerida</h2>
+        <textarea id="texto-legenda" rows="6" readonly>{{ post.legenda }}
+
+{{ post.hashtags }}</textarea>
+
+        <button class="btn-primario" onclick="copiarLegenda()">Copiar legenda</button>
+        <span id="mensagem-copiado" class="mensagem-copiado"></span>
+
+        <form method="POST" action="{{ url_for('excluir_post', post_id=post.id) }}" class="form-excluir">
+            <button type="submit" class="btn-perigo">Excluir post</button>
+        </form>
+
+        <a href="{{ url_for('dashboard') }}" class="link-secundario">← Voltar para meus posts</a>
+    </div>
+</div>
+
+<script>
+    function copiarLegenda() {
+        const campo = document.getElementById('texto-legenda');
+        campo.select();
+        document.execCommand('copy');
+        document.getElementById('mensagem-copiado').textContent = 'Copiado!';
+        setTimeout(() => {
+            document.getElementById('mensagem-copiado').textContent = '';
+        }, 2000);
+    }
+</script>
+{% endblock %}
